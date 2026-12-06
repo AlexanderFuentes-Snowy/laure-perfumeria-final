@@ -1,0 +1,15 @@
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+**/build/
+**/uploads/
+**/.idea/
+**/.vscode/
+*.log
+*.bak
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

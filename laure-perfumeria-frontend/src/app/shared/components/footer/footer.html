@@ -1,0 +1,53 @@
+<section id="contacto" class="footer-top section-container">
+  <div class="footer-brand">
+    <img class="brand-logo" src="/assets/images/logo.png" alt="Laure Perfumería" />
+    <strong>LAURE PERFUMERÍA</strong>
+    <p>El lenguaje invisible de tu presencia. Seleccionamos fragancias con carácter, historia y emoción.</p>
+  </div>
+  <div><span class="footer-label">Experiencia</span><a href="#destacados">Conoce las notas</a><a href="#familias">Guía olfativa</a><a href="#contacto">Citas privadas</a></div>
+  <div><span class="footer-label">Atención</span><button class="footer-link" type="button" (click)="open('ayuda', $event)">Centro de ayuda</button><button class="footer-link" type="button" (click)="open('envios', $event)">Envíos y cambios</button><button class="footer-link" type="button" (click)="open('reclamo', $event)">Libro de reclamaciones</button></div>
+  <div><span class="footer-label">Legal y términos</span><button class="footer-link" type="button" (click)="open('terminos', $event)">Términos y condiciones</button><button class="footer-link" type="button" (click)="open('privacidad', $event)">Política de privacidad</button><button class="footer-link" type="button" (click)="open('cookies', $event)">Política de cookies</button></div>
+</section>
+<footer class="site-footer">
+  <div class="section-container"><span>© 2026 Laure Perfumería. Todos los derechos reservados.</span><span>Hecho con intención, en Lima, Perú.</span></div>
+</footer>
+
+<dialog #supportDialog class="support-dialog" aria-labelledby="support-title" (cancel)="cancel($event)" (click)="backdrop($event)">
+  <div class="support-header"><div><span class="support-eyebrow">LAURE PERFUMERÍA · ATENCIÓN</span><h2 id="support-title">{{ titles[panel()] }}</h2></div><button type="button" class="close-dialog" aria-label="Cerrar ventana" (click)="close()" [disabled]="busy()">×</button></div>
+  @if (isForm()) {
+    @if (receipt()) {
+      <section class="receipt" role="status"><span class="receipt-icon">✓</span><h3>Solicitud registrada</h3><p>Guardamos tu solicitud en nuestro sistema con estado pendiente.</p><p>Tu código de registro:</p><strong class="receipt-code">{{ receipt() }}</strong><p>Conserva este código para consultar tu solicitud. El registro no envía un correo automático.</p><button type="button" class="primary-action" (click)="close()">Entendido</button></section>
+    } @else {
+      <p class="support-intro">@switch (panel()) { @case ('ayuda') { Déjanos tu correo y cuéntanos cómo podemos ayudarte. } @case ('envios') { Este formulario es para coordinar envíos o solicitar cambios de productos. } @case ('reclamo') { Registra lo ocurrido y la solución que solicitas. Este formulario es una demostración académica de registro de reclamaciones. } }</p>
+      <form #supportForm="ngForm" (ngSubmit)="submit(supportForm)">
+        <fieldset [disabled]="busy()">
+          @if (panel() === 'envios') { <label for="support-gestion">¿Qué necesitas?</label><select id="support-gestion" name="gestion" [(ngModel)]="form.gestion"><option value="ENVIO">Coordinar un envío</option><option value="CAMBIO">Solicitar un cambio de producto</option></select> }
+          @if (panel() === 'reclamo') {
+            <label for="support-nombre">Nombres y apellidos *</label><input id="support-nombre" name="nombre" [(ngModel)]="form.nombre" required maxlength="150" autocomplete="name" />
+            <div class="support-row"><div><label for="support-documento">Documento de identidad *</label><input id="support-documento" name="documento" [(ngModel)]="form.documento" required maxlength="20" /></div><div><label for="support-telefono">Teléfono (opcional)</label><input id="support-telefono" name="telefono" [(ngModel)]="form.telefono" maxlength="30" autocomplete="tel" type="tel" /></div></div>
+          }
+          <label for="support-correo">Correo electrónico *</label><input id="support-correo" name="correo" [(ngModel)]="form.correo" type="email" email required maxlength="254" autocomplete="email" placeholder="nombre@correo.com" #email="ngModel" />
+          @if (email.invalid && email.touched) { <small class="field-error">Ingresa un correo electrónico válido.</small> }
+          @if (panel() !== 'ayuda') { <label for="support-pedido">Número de pedido o producto (opcional)</label><input id="support-pedido" name="pedido" [(ngModel)]="form.pedido" maxlength="60" placeholder="Ejemplo: LP-2026-000123" /> }
+          <label for="support-comentario">{{ panel() === 'reclamo' ? 'Detalle de la reclamación' : panel() === 'envios' ? 'Detalle del envío o cambio' : 'Comentario' }} *</label><textarea id="support-comentario" name="comentario" [(ngModel)]="form.comentario" required minlength="10" maxlength="4000" rows="4" placeholder="Escribe al menos 10 caracteres" #comment="ngModel"></textarea>
+          <small class="field-hint">{{ form.comentario.length }} / 4000 caracteres</small>
+          @if (comment.invalid && comment.touched) { <small class="field-error">Escribe un detalle de al menos 10 caracteres.</small> }
+          @if (panel() === 'reclamo') { <label for="support-solucion">¿Qué solución solicitas? *</label><textarea id="support-solucion" name="solucionSolicitada" [(ngModel)]="form.solucionSolicitada" required minlength="10" maxlength="2000" rows="3" placeholder="Describe la solución que esperas"></textarea> }
+          <p class="form-note">Usaremos estos datos para gestionar esta solicitud. Los campos con * son obligatorios.</p>
+          @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+          <button type="submit" class="primary-action">{{ busy() ? 'Guardando solicitud...' : panel() === 'reclamo' ? 'Enviar reclamación' : 'Enviar solicitud' }}</button>
+        </fieldset>
+      </form>
+    }
+    <div class="whatsapp-box"><div><strong>También estamos en WhatsApp</strong><span>982 511 116</span></div><a [href]="whatsapp()" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ↗</a></div>
+  } @else {
+    <div class="legal-copy"><span class="example-badge">CONTENIDO DE EJEMPLO ACADÉMICO</span>
+      @switch (panel()) {
+        @case ('terminos') { <h3>Uso de la tienda</h3><p>Laure Perfumería presenta un catálogo de fragancias para explorar productos y realizar pedidos de demostración. Las imágenes, precios y disponibilidad deben confirmarse antes de una compra real.</p><h3>Pedidos, envíos y cambios</h3><p>Las condiciones de entrega y los cambios se coordinan con atención al cliente. Registrar una solicitud no confirma su aprobación.</p><h3>Comprobantes</h3><p>Los PDF generados en este proyecto son demostrativos y no acreditan emisión electrónica ante SUNAT.</p> }
+        @case ('privacidad') { <h3>Datos de contacto</h3><p>Los formularios guardan el correo y el mensaje. Una reclamación también registra los datos de identificación y la solución solicitada.</p><h3>Finalidad</h3><p>La información se utiliza para registrar y gestionar la solicitud. El formulario no envía correos automáticos. Evita incluir contraseñas o datos de tarjetas en tus comentarios.</p><h3>Consultas</h3><p>Puedes contactar al 982 511 116 para solicitar orientación sobre tus datos. Este texto es un ejemplo y debe adaptarse antes de un uso comercial.</p> }
+        @case ('cookies') { <h3>Almacenamiento del navegador</h3><p>La aplicación utiliza almacenamiento local para conservar la sesión, el carrito y datos de la última compra. El almacenamiento local y las cookies son mecanismos diferentes.</p><h3>Control del usuario</h3><p>Puedes cerrar sesión y borrar los datos del sitio desde tu navegador. Al hacerlo, puede ser necesario volver a iniciar sesión y reconstruir el carrito.</p><p>Esta ventana es informativa y de ejemplo; no representa una auditoría de cookies ni de servicios externos.</p> }
+      }
+      <button type="button" class="primary-action" (click)="close()">Entendido</button>
+    </div>
+  }
+</dialog>

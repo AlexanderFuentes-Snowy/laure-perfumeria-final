@@ -1,0 +1,21 @@
+ATENCIÓN AL CLIENTE — 6 de diciembre de 2026
+
+Reiniciar el backend para cargar las nuevas rutas y crear solicitudes_atencion.
+El esquema usa la misma base MySQL del proyecto. No reemplaza ni borra tablas.
+
+Pie de página:
+- Centro de ayuda: correo y comentario.
+- Envíos y cambios: elegir envío o cambio, correo, pedido opcional y detalle.
+- Libro de reclamaciones: nombre, documento, correo, teléfono opcional,
+  pedido/producto opcional, detalle y solución solicitada. Demostración académica.
+- Cada solicitud devuelve un código UUID y se guarda como PENDIENTE.
+- WhatsApp abre una conversación con +51 982511116; no envía automáticamente.
+- Los formularios guardan en MySQL, no envían correo electrónico.
+- Las tres ventanas legales son textos informativos de ejemplo.
+
+POST /api/atencion/solicitudes permite registro sin iniciar sesión.
+GET /api/atencion/solicitudes?pagina=0 permite lectura paginada solo a ADMIN.
+También se pueden revisar en MySQL Workbench con:
+SELECT * FROM solicitudes_atencion ORDER BY fecha_registro DESC;
+
+La tabla puede crearse manualmente con database/solicitudes_atencion.sql.

@@ -1,0 +1,60 @@
+CONSULTA RUC / DNI Y BOLETA PDF — LAURE PERFUMERÍA
+
+Qué se agregó
+En la confirmación de compra se puede ingresar un RUC opcional, consultar los
+datos públicos de SUNAT mediante Decolecta y descargar una boleta PDF de
+demostración con los datos obtenidos. El servidor verifica la propiedad de la
+venta, valida el RUC y consulta nuevamente los datos al generar el PDF.
+
+Activación
+1. Obtener un token propio del proveedor: https://decolecta.com/
+   Contrato: https://decolecta.gitbook.io/docs/servicios/integrations
+2. En PowerShell, antes de arrancar el backend:
+   $env:SUNAT_API_TOKEN = 'TOKEN_PROPIO'
+3. En la carpeta backend, ejecutar .\mvnw.cmd spring-boot:run
+4. Iniciar el frontend como habitualmente: npm start.
+5. Completar una compra con una cuenta cliente. En la confirmación, ingresar
+   10727472946, pulsar Consultar datos de SUNAT y luego Descargar boleta.
+
+El token no debe guardarse en Git ni introducirse en el código Angular.
+Sin token, la consulta devuelve un mensaje claro (HTTP 503). No se creó una
+cuenta del proveedor ni se adquirió un plan. Las consultas reales de RUC y DNI se verificaron con la credencial configurada en el entorno del usuario.
+
+Alcance
+Esta integración consulta RUC y DNI mediante Decolecta. No envía comprobantes a SUNAT,
+no firma XML ni obtiene constancias de recepción. El PDF indica que es una
+demostración, sin validez de emisión electrónica. El RUC de ejemplo fue
+proporcionado por el usuario; se verificó la respuesta del proveedor durante la configuración.
+
+Verificación realizada el 02/12/2026
+- 36 pruebas backend: 0 fallos, 0 errores, 0 omitidas.
+- 17 escenarios de consulta RUC simulada y 5 casos de PDF/autorización nuevos.
+- Angular compilado en configuración development.
+- Secuencia TDD real y acotada del dígito verificador: rojo, verde y
+  refactorización; registros en la carpeta Evidencias de la entrega.
+
+Reproducir pruebas
+Desde backend: .\mvnw.cmd test
+Los reportes se escriben en target/surefire-reports.
+La prueba de PDF genera target/boleta-ejemplo-simulado.pdf con datos ficticios.
+El test de contexto utiliza la configuración MySQL existente; ejecutarlo en
+una base de desarrollo, no en una base de producción.
+
+API autenticada
+GET /api/sunat/ruc/{ruc}
+GET /api/facturas/venta/{idVenta}/pdf?ruc={ruc}
+La ruta de descarga anterior se conserva por compatibilidad. Sin parámetro
+ruc, la descarga funciona con los datos del cliente registrado.
+
+ACTUALIZACIÓN: CONSULTA DNI
+En la confirmación de compra selecciona DNI, ingresa ocho dígitos y pulsa
+Consultar DNI. El nombre consultado y el número se incorporan al PDF.
+Ejemplo autorizado y verificado con Decolecta: 72747294.
+La consulta usa la misma variable SUNAT_API_TOKEN, sin exponerla en Angular.
+Ruta autenticada: GET /api/reniec/dni/{dni}.
+PDF: GET /api/facturas/venta/{idVenta}/pdf?dni={dni}.
+No se permite enviar RUC y DNI simultáneamente.
+La autorización de la venta se comprueba antes de consultar al proveedor.
+Pruebas posteriores a esta ampliación: 55 ejecutadas, 0 fallos y 0 errores.
+Documentación: https://decolecta.gitbook.io/docs/servicios/integrations-2
+El informe Word conserva los resultados de la revisión anterior (36 pruebas).
