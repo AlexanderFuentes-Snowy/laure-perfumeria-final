@@ -73,7 +73,3 @@ cd laure-perfumeria-frontend
 $env:NG_BUILD_MAX_WORKERS = "2"
 npm.cmd run build -- --configuration development
 ```
-
-## Alcance de esta publicación
-
-Copia del estado actual del proyecto, con un nuevo historial Git. No incluye claves reales, la base operativa, documentos Word, dependencias instaladas ni compilados. La configuración original de la PC permanece separada. Para un alojamiento permanente todavía se requiere adaptar la conexión de producción entre frontend y backend.
